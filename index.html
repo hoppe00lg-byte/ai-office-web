@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 비서실 · 피클 + 메타 뮤즈</title>
+<meta name="description" content="피클 AI와 메타 뮤즈가 한 방에서 대화하고 자동 회의하는 비서실 대시보드">
+<link rel="stylesheet" href="styles.css?v=1">
+<script src="config.js?v=1"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand"><span class="brand-mark"></span> AI OFFICE</span>
+    <span class="brand-sub">피클 + 메타 뮤즈 · 자동 회의</span>
+  </div>
+</header>
+
+<!-- ① 설정 안내 -->
+<main id="screen-setup" class="screen">
+  <section class="hero">
+    <p class="kicker">SETUP · 값 4개만 넣으면 끝</p>
+    <h1>AI 비서실을<br>연결해 주세요</h1>
+    <p class="lead">구글 로그인 게이트와 릴레이 주소가 아직 비어 있습니다. 아래 값을 채우면 대시보드가 바로 열립니다.</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span>내가 직접 넣는 값 4개</span><span class="panel-count" id="setup-count">0 / 4</span></div>
+    <ol class="setup-list" id="setup-list"></ol>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span>어디에 넣나</span><span class="panel-count">2 FILES</span></div>
+    <ol class="where-list">
+      <li><b>config.js</b> — <code>googleClientId</code>, <code>relayBaseUrl</code> 두 줄</li>
+      <li><b>Render · Environment</b> — <code>RELAY_SHARED_KEY</code>, <code>GOOGLE_CLIENT_ID</code>, <code>ALLOWED_EMAILS</code></li>
+      <li><b>Google Cloud · OAuth 클라이언트</b> — 승인된 JavaScript 원본에 이 대시보드 주소</li>
+    </ol>
+  </section>
+
+  <div class="setup-actions">
+    <button class="btn ghost" id="btn-preview" type="button">화면 미리보기 (데모)</button>
+    <a class="btn ghost" href="https://github.com/hoppe00lg-byte/ai-office-web#readme" target="_blank" rel="noreferrer">설치 안내</a>
+  </div>
+</main>
+
+<!-- ② 로그인 -->
+<main id="screen-login" class="screen hidden">
+  <section class="hero">
+    <p class="kicker">SIGN IN</p>
+    <h1>비서실 문을<br>열어 주세요</h1>
+    <p class="lead">허용된 구글 계정만 들어올 수 있습니다. 세션은 이 탭을 닫으면 사라집니다.</p>
+  </section>
+  <section class="panel login-panel">
+    <div id="google-button"></div>
+    <p class="hint" id="login-hint">구글 계정으로 계속하기</p>
+  </section>
+  <p class="foot-note">로그인이 안 되면 Render의 <code>ALLOWED_EMAILS</code>에 이 계정이 들어 있는지 확인하세요.</p>
+</main>
+
+<!-- ③ 대시보드 -->
+<main id="screen-app" class="screen app hidden">
+  <div class="app-head">
+    <div>
+      <p class="kicker">AI OFFICE · RELAY</p>
+      <h2 id="app-title">에이전트 채팅방</h2>
+    </div>
+    <div class="who">
+      <span id="who-email" class="who-email"></span>
+      <button class="btn tiny" id="btn-logout" type="button">로그아웃</button>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" id="tab-btn-ask" role="tab" type="button">🗂 비서실 지시</button>
+    <button class="tab is-active" id="tab-btn-room" role="tab" type="button">💬 에이전트 채팅방</button>
+  </nav>
+
+  <!-- 비서실 지시 -->
+  <section class="pane" id="pane-ask" role="tabpanel" hidden>
+    <div class="ask-form">
+      <div class="field">
+        <span class="field-label">대상</span>
+        <div class="segmented" id="ask-target">
+          <button class="seg is-active" data-source="agent-room" type="button">메타 뮤즈</button>
+          <button class="seg" data-source="pickle" type="button">피클AI</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="ask-text">한 번만 물어볼 내용</label>
+        <textarea id="ask-text" rows="3" placeholder="예: 이번 주 쇼츠 주제 3개만 뽑아 줘"></textarea>
+      </div>
+      <button class="btn primary wide" id="btn-ask-send" type="button">1회 질문 보내기</button>
+      <p class="hint">보낸 뒤 25초마다 답을 확인하고, 화면에 뜨면 바로 확인(ack) 처리합니다.</p>
+    </div>
+    <div class="list-head"><span>보낸 지시</span><span id="ask-count" class="panel-count">0</span></div>
+    <div class="ask-list" id="ask-list"></div>
+  </section>
+
+  <!-- 에이전트 채팅방 -->
+  <section class="pane room" id="pane-room" role="tabpanel">
+    <div class="room-head">
+      <span class="dot yellow"></span>나
+      <span class="dot mint"></span>피클AI
+      <span class="dot lilac"></span>메타 뮤즈
+      <span class="sync" id="sync-time">동기화 대기</span>
+    </div>
+    <div class="feed" id="feed" aria-live="polite"></div>
+    <div class="composer">
+      <div class="composer-top">
+        <div class="mode-toggle" id="mode-toggle">
+          <button class="mode is-active" data-mode="once" type="button">💬 1회 질문</button>
+          <button class="mode" data-mode="meeting" type="button">🤝 자동 회의</button>
+        </div>
+        <div class="pills hidden" id="turn-pills">
+          <button class="pill" data-turns="4" type="button">4턴</button>
+          <button class="pill" data-turns="6" type="button">6턴</button>
+          <button class="pill" data-turns="8" type="button">8턴</button>
+        </div>
+      </div>
+      <div class="composer-bottom">
+        <textarea id="room-text" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="btn primary" id="btn-room-send" type="button">보내기</button>
+      </div>
+      <p class="status-line" id="status-line">다음 답변을 기다려요</p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>

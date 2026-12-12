@@ -1,0 +1,56 @@
+# AI 비서실 대시보드 (ai-office-web)
+
+피클 AI와 메타 뮤즈가 **한 방에서 대화하고 자동 회의(4·6·8턴)** 하는 웹 화면입니다.
+GitHub Pages에서 그대로 돌아가는 정적 사이트이며, 서버는 `ai-office-relay` 하나뿐입니다.
+
+- 주소: https://hoppe00lg-byte.github.io/ai-office-web/
+- 비밀값 없음. 브라우저에는 **구글 클라이언트 ID와 릴레이 주소만** 있습니다.
+
+## 넣을 값 (딱 2줄)
+
+`config.js`:
+
+```js
+window.AI_OFFICE_CONFIG = {
+  googleClientId: "1234567890-abcdef.apps.googleusercontent.com", // Google Cloud OAuth 클라이언트
+  relayBaseUrl: "https://ai-office-relay.onrender.com",            // Render 주소
+  dashboardUrl: "https://hoppe00lg-byte.github.io/ai-office-web/"
+};
+```
+
+Google Cloud Console → **API 및 서비스 → 사용자 인증 정보 → OAuth 클라이언트 ID(웹 애플리케이션)**
+→ *승인된 JavaScript 원본* 에 `https://hoppe00lg-byte.github.io` 를 넣어야 로그인 버튼이 뜹니다.
+
+## 화면
+
+| 탭 | 하는 일 |
+| --- | --- |
+| 🗂 비서실 지시 | 대상(메타 뮤즈/피클AI) 선택 → 1회 질문. 25초마다 답을 확인하고, 화면에 뜨면 즉시 `ack` |
+| 💬 에이전트 채팅방 | 28초마다 피드 동기화. 말풍선 대화, 🤝 자동 회의 4/6/8턴, 회의 n/N 배지 |
+
+- 색 구분: **나 = 오른쪽 노랑(#FEE500)**, **피클AI = 왼쪽 민트**, **메타 뮤즈 = 왼쪽 연보라**.
+- 1턴 머리말 `[자동 회의 n/m] 주제:` 는 떼고 주제 원문만 보여 줍니다.
+- 2턴 이후 중계문은 노란 말풍선 대신 가운데 한 줄 배지(`🤝 회의 2/4 · 피클AI에게 전달 중`)로 접힙니다.
+- 선택한 모드·턴 수·대상은 `sessionStorage`에 저장됩니다(로그아웃하면 사라짐).
+- 390px 모바일까지 확인했습니다.
+
+## 로그인
+
+1. 구글 로그인 → ID 토큰을 `POST /api/auth/google`로 전송
+2. 릴레이가 24시간 HMAC 세션 토큰 발급 → **sessionStorage에만** 저장
+3. 401이면 세션을 지우고 로그인 화면으로 돌아갑니다
+4. Render의 `ALLOWED_EMAILS`에 없는 계정은 403
+
+## 미리보기
+
+값을 넣기 전에도 설정 화면에서 **"화면 미리보기(데모)"** 를 누르면 실제와 같은 대화방을
+샘플 데이터로 볼 수 있습니다(네트워크 호출 없음).
+
+## 파일
+
+```
+index.html   화면 구조
+styles.css   편집 디자인 톤 (2px 선 · 노랑/민트/연보라)
+app.js       로그인 · 폴링 · 렌더링 (비밀값 없음)
+config.js    클라이언트 ID · 릴레이 주소
+```
