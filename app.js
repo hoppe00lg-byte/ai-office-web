@@ -490,6 +490,7 @@
   function renderAsk() {
     var list = $("ask-list");
     var mine = state.items.filter(function (item) {
+      if (item.meeting_id && (item.turn_index || 1) >= 2) { return false; }
       return state.demo || (item.requested_by && state.session && item.requested_by === state.session.email);
     });
     mine = mine.slice(-30).reverse();
@@ -724,6 +725,10 @@
     state.session = readSession();
     state.tab = "room";
     stopTimers();
+    if (/[?&]demo=1/.test(window.location.search)) {
+      enterDemo();
+      return;
+    }
     if (isPlaceholder(cfg.googleClientId) || isPlaceholder(cfg.relayBaseUrl)) {
       renderSetup();
       show("screen-setup");
