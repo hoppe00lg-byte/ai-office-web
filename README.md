@@ -3,7 +3,9 @@
 피클 AI와 메타 뮤즈가 **한 방에서 대화하고 자동 회의(4·6·8턴)** 하는 웹 화면입니다.
 GitHub Pages에서 그대로 돌아가는 정적 사이트이며, 서버는 `ai-office-relay` 하나뿐입니다.
 
-- 주소: https://hoppe00lg-byte.github.io/ai-office-web/
+- 주소: https://insightbriefnews.com/ai-office-web/ (저장소: https://github.com/hoppe00lg-byte/ai-office-web)
+  - `https://hoppe00lg-byte.github.io/ai-office-web/` 는 이 계정의 Pages 사용자 지정 도메인 때문에
+    `insightbriefnews.com` 으로 301 리다이렉트됩니다. **실제 origin은 `https://insightbriefnews.com`** 입니다.
 - 비밀값 없음. 브라우저에는 **구글 클라이언트 ID와 릴레이 주소만** 있습니다.
 
 ## 넣을 값 (딱 2줄)
@@ -14,12 +16,13 @@ GitHub Pages에서 그대로 돌아가는 정적 사이트이며, 서버는 `ai-
 window.AI_OFFICE_CONFIG = {
   googleClientId: "1234567890-abcdef.apps.googleusercontent.com", // Google Cloud OAuth 클라이언트
   relayBaseUrl: "https://ai-office-relay.onrender.com",            // Render 주소
-  dashboardUrl: "https://hoppe00lg-byte.github.io/ai-office-web/"
+  dashboardUrl: "https://insightbriefnews.com/ai-office-web/"
 };
 ```
 
 Google Cloud Console → **API 및 서비스 → 사용자 인증 정보 → OAuth 클라이언트 ID(웹 애플리케이션)**
-→ *승인된 JavaScript 원본* 에 `https://hoppe00lg-byte.github.io` 를 넣어야 로그인 버튼이 뜹니다.
+→ *승인된 JavaScript 원본* 에 `https://insightbriefnews.com` 을 넣어야 로그인 버튼이 뜹니다.
+(`https://github.com` 이 아니라 대시보드가 실제로 열리는 origin 입니다.)
 
 ## 화면
 

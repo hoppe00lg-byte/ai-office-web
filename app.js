@@ -18,6 +18,8 @@
   };
   var FEED_MS = 28000;
   var ASK_MS = 25000;
+  // GitHub Pages가 insightbriefnews.com 로 리다이렉트하므로 두 origin 모두 정상입니다.
+  var DASHBOARD_ORIGINS = ["https://insightbriefnews.com", "https://hoppe00lg-byte.github.io"];
 
   var state = {
     session: null,
@@ -180,7 +182,7 @@
         name: "대시보드 주소",
         desc: "Google OAuth 승인된 JavaScript 원본 + ALLOWED_ORIGINS",
         where: "Google Cloud + Render",
-        ok: window.location.origin === "https://hoppe00lg-byte.github.io",
+        ok: DASHBOARD_ORIGINS.indexOf(window.location.origin) >= 0,
         note: ""
       },
       {
