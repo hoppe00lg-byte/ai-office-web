@@ -14,10 +14,27 @@
     session: "ai_office_session",
     mode: "ai_office_mode",
     turns: "ai_office_turns",
-    target: "ai_office_target"
+    target: "ai_office_target",
+    agent: "ai_office_agent",
+    roster: "ai_office_roster"
   };
   var FEED_MS = 28000;
   var ASK_MS = 25000;
+  var REVIEW_MS = 4000;
+  var REVIEWER_SOURCES = ["gemini", "bird", "grok"];
+  // 에이전트 5명: 답변자(answered_by) 키를 그대로 씁니다.
+  var AGENTS = {
+    muse: { source: "agent-room", label: "메타 뮤즈", avatar: "🎭" },
+    pickle: { source: "pickle", label: "피클AI", avatar: "🥒" },
+    gemini: { source: "gemini", label: "제미나이", avatar: "✨" },
+    bird: { source: "bird", label: "버드", avatar: "🐦" },
+    grok: { source: "grok", label: "그록", avatar: "⚡" }
+  };
+  var ROSTERS = {
+    default: null,
+    review: ["gemini", "bird", "grok"],
+    all: ["muse", "pickle", "gemini", "bird", "grok"]
+  };
   // GitHub Pages가 insightbriefnews.com 로 리다이렉트하므로 두 origin 모두 정상입니다.
   var DASHBOARD_ORIGINS = ["https://insightbriefnews.com", "https://hoppe00lg-byte.github.io"];
 
@@ -27,10 +44,13 @@
     mode: "once",
     turns: 4,
     target: "agent-room",
+    agent: "muse",
+    roster: "default",
     items: [],
     counts: null,
     feedTimer: null,
     askTimer: null,
+    reviewTimer: null,
     acked: {},
     demo: false,
     sending: false,
@@ -300,10 +320,14 @@
   function enterApp() {
     show("screen-app");
     $("who-email").textContent = state.session ? state.session.email : "";
-    state.mode = store(LS.mode) === "meeting" ? "meeting" : "once";
+    state.mode = store(LS.mode) === "meeting" ? "meeting" : (store(LS.mode) === "review" ? "review" : "once");
     var savedTurns = parseInt(store(LS.turns) || "4", 10);
     state.turns = [4, 6, 8].indexOf(savedTurns) >= 0 ? savedTurns : 4;
     state.target = store(LS.target) === "pickle" ? "pickle" : "agent-room";
+    var savedAgent = store(LS.agent);
+    state.agent = AGENTS[savedAgent] ? savedAgent : "muse";
+    var savedRoster = store(LS.roster);
+    state.roster = ROSTERS.hasOwnProperty(savedRoster) ? savedRoster : "default";
     syncModeUI();
     syncTargetUI();
     switchTab(state.tab);
@@ -324,6 +348,7 @@
   function stopTimers() {
     if (state.feedTimer) { window.clearInterval(state.feedTimer); state.feedTimer = null; }
     if (state.askTimer) { window.clearInterval(state.askTimer); state.askTimer = null; }
+    if (state.reviewTimer) { window.clearTimeout(state.reviewTimer); state.reviewTimer = null; }
   }
 
   function switchTab(tab) {
@@ -347,6 +372,7 @@
       state.lastSync = new Date();
       renderAll();
       acknowledge();
+      quickFollow();
     } catch (error) {
       if (error.status === 401) { return; }
       if (!initial) { setSync("연결 실패 · " + error.message, true); }
@@ -387,18 +413,24 @@
     return el;
   }
 
+  function sideOf(item) {
+    var side = item && item.answered_by;
+    return AGENTS[side] ? side : "muse";
+  }
+
   function bubble(side, text, options) {
     options = options || {};
+    var info = AGENTS[side] || AGENTS.muse;
     var wrap = document.createElement("div");
     wrap.className = "msg " + (side === "me" ? "right" : "left");
     var avatar = document.createElement("div");
     avatar.className = "avatar " + side;
-    avatar.textContent = side === "me" ? "나" : (side === "pickle" ? "🥒" : "🎭");
+    avatar.textContent = side === "me" ? "나" : info.avatar;
     var stack = document.createElement("div");
     stack.className = "stack";
     var who = document.createElement("div");
     who.className = "who-label";
-    who.textContent = side === "me" ? "나" : (side === "pickle" ? "피클AI" : "메타 뮤즈");
+    who.textContent = side === "me" ? "나" : info.label;
     stack.appendChild(who);
     if (options.chip) {
       var chip = document.createElement("span");
@@ -439,7 +471,8 @@
     items.forEach(function (item) {
       var isRelayTurn = item.meeting_id && (item.turn_index || 1) >= 2;
       if (isRelayTurn) {
-        var target = item.target_label || (item.source === "pickle" ? "피클AI" : "메타 뮤즈");
+        var targetInfo = AGENTS[sideOf(item)] || AGENTS.muse;
+        var target = item.target_label || targetInfo.label;
         var waiting = item.status === "pending";
         feed.appendChild(badge(
           "🤝 회의 " + item.turn_index + "/" + item.max_turns + " · " + target +
@@ -456,19 +489,21 @@
         }));
       }
       if (item.reply) {
-        feed.appendChild(bubble(item.answered_by === "pickle" ? "pickle" : "muse", item.reply, {
+        feed.appendChild(bubble(sideOf(item), item.reply, {
           meta: clock(item.replied_at)
         }));
       }
     });
 
     if (lastPending && !state.demo) {
-      var target2 = lastPending.target_label || "";
+      var pendingSide = sideOf(lastPending);
+      var pendingInfo = AGENTS[pendingSide] || AGENTS.muse;
+      var target2 = lastPending.target_label || pendingInfo.label;
       var typingWrap = document.createElement("div");
       typingWrap.className = "msg left";
       var avatar = document.createElement("div");
-      avatar.className = "avatar " + (lastPending.answered_by === "pickle" ? "pickle" : "muse");
-      avatar.textContent = lastPending.answered_by === "pickle" ? "🥒" : "🎭";
+      avatar.className = "avatar " + pendingSide;
+      avatar.textContent = pendingInfo.avatar;
       var stack = document.createElement("div");
       stack.className = "stack";
       var who = document.createElement("div");
@@ -547,6 +582,22 @@
   }
 
   /* ------------------------------------------------------- sending */
+  function hasPendingReviewer() {
+    return state.items.some(function (item) {
+      return item.status === "pending" && REVIEWER_SOURCES.indexOf(item.source) >= 0;
+    });
+  }
+
+  // 검수자 답변은 릴레이가 몇 초 안에 채우므로, 대기 중일 때만 짧게 다시 읽습니다.
+  function quickFollow() {
+    if (state.reviewTimer) { window.clearTimeout(state.reviewTimer); state.reviewTimer = null; }
+    if (state.demo || !hasPendingReviewer()) { return; }
+    state.reviewTimer = window.setTimeout(function () {
+      state.reviewTimer = null;
+      if (state.session && document.visibilityState === "visible") { loadFeed(); }
+    }, REVIEW_MS);
+  }
+
   async function sendRoom() {
     var text = $("room-text").value.trim();
     if (!text || state.sending) { return; }
@@ -554,15 +605,28 @@
     state.sending = true;
     $("btn-room-send").disabled = true;
     try {
-      await api("/api/muse-chat/send", {
-        method: "POST",
-        body: {
+      if (state.mode === "review") {
+        await api("/api/agent-chat/review", {
+          method: "POST",
+          body: { message: text, reviewers: ["gemini", "bird", "grok"], topic: text.slice(0, 120) }
+        });
+      } else if (state.mode === "meeting") {
+        var body = {
           message: text,
           source: "agent-room",
-          meeting_turns: state.mode === "meeting" ? state.turns : 1,
-          topic: state.mode === "meeting" ? text.slice(0, 120) : null
-        }
-      });
+          meeting_turns: state.turns,
+          topic: text.slice(0, 120)
+        };
+        var roster = ROSTERS[state.roster];
+        if (roster) { body.agents = roster; }
+        await api("/api/muse-chat/send", { method: "POST", body: body });
+      } else {
+        var agent = AGENTS[state.agent] || AGENTS.muse;
+        await api("/api/muse-chat/send", {
+          method: "POST",
+          body: { message: text, source: agent.source, meeting_turns: 1 }
+        });
+      }
       $("room-text").value = "";
       autoGrow();
       await loadFeed(true);
@@ -597,21 +661,48 @@
   }
 
   /* ------------------------------------------------------- UI state */
+  function meetingStatus() {
+    var turns = state.turns;
+    if (state.roster === "review") {
+      return "🤝 " + turns + "턴 자동 회의 · 제미나이 → 버드 → 그록 → 제미나이 순서로 이어집니다";
+    }
+    if (state.roster === "all") {
+      return "🤝 " + turns + "턴 자동 회의 · 뮤즈 → 피클 → 제미나이 → 버드 → 그록 순서로 이어집니다";
+    }
+    return "🤝 " + turns + "턴 자동 회의 · 뮤즈 → 피클 → 뮤즈 순서로 이어집니다";
+  }
+
   function syncModeUI() {
-    var meeting = state.mode === "meeting";
+    var mode = state.mode;
     document.querySelectorAll("#mode-toggle .mode").forEach(function (button) {
-      button.classList.toggle("is-active", button.dataset.mode === state.mode);
+      button.classList.toggle("is-active", button.dataset.mode === mode);
     });
-    $("turn-pills").classList.toggle("hidden", !meeting);
+    $("turn-pills").classList.toggle("hidden", mode !== "meeting");
+    $("roster-pills").classList.toggle("hidden", mode !== "meeting");
+    $("agent-pills").classList.toggle("hidden", mode !== "once");
+    $("review-note").classList.toggle("hidden", mode !== "review");
     document.querySelectorAll("#turn-pills .pill").forEach(function (pill) {
       pill.classList.toggle("is-active", Number(pill.dataset.turns) === state.turns);
     });
-    $("room-text").placeholder = meeting
-      ? "회의 주제를 적어 주세요 (" + state.turns + "턴)"
-      : "메시지를 입력하세요";
-    $("status-line").textContent = meeting
-      ? "🤝 " + state.turns + "턴 자동 회의 · 뮤즈 → 피클 → 뮤즈 순서로 이어집니다"
-      : "다음 답변을 기다려요";
+    document.querySelectorAll("#agent-pills .pill").forEach(function (pill) {
+      pill.classList.toggle("is-active", pill.dataset.agent === state.agent);
+    });
+    document.querySelectorAll("#roster-pills .pill").forEach(function (pill) {
+      pill.classList.toggle("is-active", pill.dataset.roster === state.roster);
+    });
+    var placeholder = "메시지를 입력하세요";
+    var statusText = "다음 답변을 기다려요";
+    if (mode === "meeting") {
+      placeholder = "회의 주제를 적어 주세요 (" + state.turns + "턴)";
+      statusText = meetingStatus();
+    } else if (mode === "review") {
+      placeholder = "검수받을 기사·제목·문구·썸네일 설명을 붙여넣어 주세요";
+      statusText = "🔍 검수 요청 · 제미나이 → 버드 → 그록 3명이 각자 담당 영역만 판정";
+    } else if (state.agent !== "muse") {
+      statusText = "🕒 " + AGENTS[state.agent].label + "에게 1회 질문";
+    }
+    $("room-text").placeholder = placeholder;
+    $("status-line").textContent = statusText;
   }
 
   function syncTargetUI() {
@@ -653,6 +744,30 @@
         created_at: iso(1000 * 60 * 12), replied_at: null,
         acked: false, meeting_id: "demoM", topic: "쇼츠 3편 주제", turn_index: 3, max_turns: 4, turns_left: 1,
         answered_by: "muse", target_label: "메타 뮤즈", requested_by: "auto-meeting"
+      },
+      {
+        id: "demo4", message: "검수 요청: 「생산자물가 두 달째 내림세」 기사 제목과 요약, 썸네일 문구",
+        source: "gemini", status: "done",
+        reply: "판정: 수정 필요\n1. [제목] '두 달째 내림세'는 통계표 기준으로 확인 필요 → '생산자물가 0.2% 하락'처럼 수치를 넣은 제목으로 고치세요.\n2. [썸네일] 문구가 12자를 넘으면 글자 넘침 위험 → 7자 이내로 줄이세요.\n근거: 첨부된 요약문 외 원문 통계표는 확인 불가",
+        created_at: iso(1000 * 60 * 6), replied_at: iso(1000 * 60 * 5), acked: true,
+        meeting_id: "demoR", topic: "생산자물가 기사 검수", turn_index: 1, max_turns: 3, turns_left: 2,
+        answered_by: "gemini", target_label: "제미나이", requested_by: "me@example.com"
+      },
+      {
+        id: "demo5", message: "[자동 회의 2/3] 주제: 생산자물가 기사 검수\n\n직전 의견 — 제미나이:\n\"판정: 수정 필요...\"",
+        source: "bird", status: "done",
+        reply: "판정: 통과\n1. [제목] 네이버 블로그 제목 길이 기준 충족, 금지 표현 없음.\n2. [태그] #생산자물가 #물가 처럼 2~3개만 유지하고 중복 태그는 빼세요.\n근거: 첨부 초안 기준 (실제 게시물 중복 여부는 확인 불가)",
+        created_at: iso(1000 * 60 * 5), replied_at: iso(1000 * 60 * 4), acked: true,
+        meeting_id: "demoR", topic: "생산자물가 기사 검수", turn_index: 2, max_turns: 3, turns_left: 1,
+        answered_by: "bird", target_label: "버드", requested_by: "auto-meeting"
+      },
+      {
+        id: "demo6", message: "[자동 회의 3/3] 주제: 생산자물가 기사 검수\n\n직전 의견 — 버드:\n\"판정: 통과...\"",
+        source: "grok", status: "done",
+        reply: "HOLD\n이유: 첫 줄에 핵심 숫자가 없어 스크롤을 멈추게 하기 어렵습니다.\n첫 줄 제안: 생산자물가가 두 달 연속 내렸습니다. 다음 달 요금 인하로 이어질까요? (실시간 트렌드는 확인 불가)",
+        created_at: iso(1000 * 60 * 4), replied_at: iso(1000 * 60 * 3), acked: true,
+        meeting_id: "demoR", topic: "생산자물가 기사 검수", turn_index: 3, max_turns: 3, turns_left: 0,
+        answered_by: "grok", target_label: "그록", requested_by: "auto-meeting"
       }
     ];
   }
@@ -695,8 +810,26 @@
     $("mode-toggle").addEventListener("click", function (event) {
       var button = event.target.closest(".mode");
       if (!button) { return; }
-      state.mode = button.dataset.mode === "meeting" ? "meeting" : "once";
+      var mode = button.dataset.mode;
+      state.mode = (mode === "meeting" || mode === "review") ? mode : "once";
       store(LS.mode, state.mode);
+      syncModeUI();
+    });
+
+    $("agent-pills").addEventListener("click", function (event) {
+      var pill = event.target.closest(".pill");
+      if (!pill) { return; }
+      state.agent = AGENTS[pill.dataset.agent] ? pill.dataset.agent : "muse";
+      store(LS.agent, state.agent);
+      syncModeUI();
+    });
+
+    $("roster-pills").addEventListener("click", function (event) {
+      var pill = event.target.closest(".pill");
+      if (!pill) { return; }
+      var roster = pill.dataset.roster;
+      state.roster = ROSTERS.hasOwnProperty(roster) ? roster : "default";
+      store(LS.roster, state.roster);
       syncModeUI();
     });
 

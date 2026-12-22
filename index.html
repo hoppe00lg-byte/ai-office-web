@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI 비서실 · 피클 + 메타 뮤즈</title>
-<meta name="description" content="피클 AI와 메타 뮤즈가 한 방에서 대화하고 자동 회의하는 비서실 대시보드">
-<link rel="stylesheet" href="styles.css?v=2">
+<title>AI 비서실 · 에이전트 채팅방</title>
+<meta name="description" content="피클 AI·메타 뮤즈·제미나이·버드·그록이 한 방에서 대화하고 검수·자동 회의하는 비서실 대시보드">
+<link rel="stylesheet" href="styles.css?v=3">
 <script src="config.js?v=2"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -14,7 +14,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <span class="brand"><span class="brand-mark"></span> AI OFFICE</span>
-    <span class="brand-sub">피클 + 메타 뮤즈 · 자동 회의</span>
+    <span class="brand-sub">피클 · 뮤즈 · 제미나이 · 버드 · 그록</span>
   </div>
 </header>
 
@@ -105,6 +105,9 @@
       <span class="dot yellow"></span>나
       <span class="dot mint"></span>피클AI
       <span class="dot lilac"></span>메타 뮤즈
+      <span class="dot sky"></span>제미나이
+      <span class="dot peach"></span>버드
+      <span class="dot rose"></span>그록
       <span class="sync" id="sync-time">동기화 대기</span>
     </div>
     <div class="feed" id="feed" aria-live="polite"></div>
@@ -113,12 +116,28 @@
         <div class="mode-toggle" id="mode-toggle">
           <button class="mode is-active" data-mode="once" type="button">💬 1회 질문</button>
           <button class="mode" data-mode="meeting" type="button">🤝 자동 회의</button>
+          <button class="mode" data-mode="review" type="button">🔍 검수 요청</button>
         </div>
         <div class="pills hidden" id="turn-pills">
           <button class="pill" data-turns="4" type="button">4턴</button>
           <button class="pill" data-turns="6" type="button">6턴</button>
           <button class="pill" data-turns="8" type="button">8턴</button>
         </div>
+      </div>
+      <div class="composer-top">
+        <div class="pills" id="agent-pills">
+          <button class="pill is-active" data-agent="muse" type="button">메타 뮤즈</button>
+          <button class="pill" data-agent="pickle" type="button">피클AI</button>
+          <button class="pill" data-agent="gemini" type="button">제미나이</button>
+          <button class="pill" data-agent="bird" type="button">버드</button>
+          <button class="pill" data-agent="grok" type="button">그록</button>
+        </div>
+        <div class="pills hidden" id="roster-pills">
+          <button class="pill is-active" data-roster="default" type="button">뮤즈↔피클</button>
+          <button class="pill" data-roster="review" type="button">검수 3인</button>
+          <button class="pill" data-roster="all" type="button">전체 5인</button>
+        </div>
+        <span class="review-note hidden" id="review-note">제미나이 → 버드 → 그록 · 각자 담당 영역만 판정</span>
       </div>
       <div class="composer-bottom">
         <textarea id="room-text" rows="1" placeholder="메시지를 입력하세요"></textarea>
@@ -131,6 +150,6 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
