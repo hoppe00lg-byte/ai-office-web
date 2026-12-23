@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 비서실 · 에이전트 채팅방</title>
 <meta name="description" content="피클 AI·메타 뮤즈·제미나이·버드·그록이 한 방에서 대화하고 검수·자동 회의하는 비서실 대시보드">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <script src="config.js?v=2"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -76,7 +76,15 @@
   <nav class="tabs" role="tablist">
     <button class="tab" id="tab-btn-ask" role="tab" type="button">🗂 비서실 지시</button>
     <button class="tab is-active" id="tab-btn-room" role="tab" type="button">💬 에이전트 채팅방</button>
+    <button class="tab" id="tab-btn-approvals" role="tab" type="button">✅ 승인 대기 <span id="approval-count" class="panel-count">0</span></button>
   </nav>
+
+  <!-- 승인 대기 -->
+  <section class="pane" id="pane-approvals" role="tabpanel" hidden>
+    <p class="hint">게시 초안·발송·결제 등 승인 요청이 한 목록에 모입니다. 전체 내용을 보고 승인/반려를 누르면 결정이 회의실로 전달됩니다.</p>
+    <div class="list-head"><span>승인 대기</span><span id="approval-list-count" class="panel-count">0</span></div>
+    <div class="ask-list" id="approval-list"></div>
+  </section>
 
   <!-- 비서실 지시 -->
   <section class="pane" id="pane-ask" role="tabpanel" hidden>
@@ -150,6 +158,6 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

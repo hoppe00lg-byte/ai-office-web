@@ -353,12 +353,13 @@
 
   function switchTab(tab) {
     state.tab = tab;
-    var isRoom = tab === "room";
-    $("pane-room").hidden = !isRoom;
-    $("pane-ask").hidden = isRoom;
-    $("tab-btn-room").classList.toggle("is-active", isRoom);
-    $("tab-btn-ask").classList.toggle("is-active", !isRoom);
-    $("app-title").textContent = isRoom ? "에이전트 채팅방" : "비서실 지시";
+    $("pane-room").hidden = tab !== "room";
+    $("pane-ask").hidden = tab !== "ask";
+    $("pane-approvals").hidden = tab !== "approvals";
+    $("tab-btn-room").classList.toggle("is-active", tab === "room");
+    $("tab-btn-ask").classList.toggle("is-active", tab === "ask");
+    $("tab-btn-approvals").classList.toggle("is-active", tab === "approvals");
+    $("app-title").textContent = tab === "room" ? "에이전트 채팅방" : (tab === "approvals" ? "승인 대기" : "비서실 지시");
     if (state.session) { loadFeed(); }
   }
 
@@ -402,6 +403,7 @@
   function renderAll() {
     renderRoom();
     renderAsk();
+    renderApprovals();
     updateStatus();
     setSync(state.lastSync ? "동기화 " + clock(state.lastSync.toISOString()) : "동기화 대기");
   }
@@ -563,6 +565,73 @@
       }
       list.appendChild(card);
     });
+  }
+
+
+  function approvalItems() {
+    var decided = {};
+    state.items.forEach(function (item) {
+      var m = String(item.message || "").match(/^\[승인결정\]\s*(\S+)\s+(승인|반려)/);
+      if (m) { decided[m[1]] = m[2]; }
+    });
+    return state.items.filter(function (item) {
+      return /^\[승인요청\]/.test(String(item.message || "")) && !decided[item.id];
+    });
+  }
+
+  function renderApprovals() {
+    var list = $("approval-list");
+    if (!list) { return; }
+    var items = approvalItems();
+    $("approval-count").textContent = String(items.length);
+    $("approval-list-count").textContent = String(items.length);
+    list.innerHTML = "";
+    if (!items.length) {
+      var empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "승인 대기 항목이 없습니다.";
+      list.appendChild(empty);
+      return;
+    }
+    items.forEach(function (item) {
+      var card = document.createElement("div");
+      card.className = "ask-card";
+      var head = document.createElement("div");
+      head.className = "ask-head";
+      head.textContent = "승인 요청 · " + clock(item.created_at);
+      var body = document.createElement("div");
+      body.className = "ask-question";
+      body.style.whiteSpace = "pre-wrap";
+      body.textContent = String(item.message || "").replace(/^\[승인요청\]\s*/, "");
+      var row = document.createElement("div");
+      row.style.display = "flex"; row.style.gap = "8px"; row.style.marginTop = "10px";
+      ["승인", "반려"].forEach(function (decision) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn " + (decision === "승인" ? "primary" : "ghost");
+        btn.textContent = decision === "승인" ? "✅ 승인" : "⛔ 반려";
+        btn.addEventListener("click", function () { decideApproval(item, decision, btn); });
+        row.appendChild(btn);
+      });
+      card.appendChild(head); card.appendChild(body); card.appendChild(row);
+      list.appendChild(card);
+    });
+  }
+
+  async function decideApproval(item, decision, btn) {
+    if (state.demo) { toast("데모 미리보기입니다."); return; }
+    btn.disabled = true;
+    try {
+      await api("/api/muse-chat/send", {
+        method: "POST",
+        body: { message: "[승인결정] " + item.id + " " + decision + "\n" + String(item.message || "").slice(0, 200), source: "agent-room", meeting_turns: 1 }
+      });
+      toast(decision + " 전달했습니다.");
+      await loadFeed(true);
+    } catch (error) {
+      btn.disabled = false;
+      toast(error.message, 5000);
+    }
   }
 
   function updateStatus() {
@@ -791,6 +860,7 @@
   function bind() {
     $("tab-btn-room").addEventListener("click", function () { switchTab("room"); });
     $("tab-btn-ask").addEventListener("click", function () { switchTab("ask"); });
+    $("tab-btn-approvals").addEventListener("click", function () { switchTab("approvals"); });
     $("btn-logout").addEventListener("click", function () {
       if (state.demo) { state.demo = false; state.session = null; bootstrap(); return; }
       signOut("");
