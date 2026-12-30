@@ -1,0 +1,207 @@
+{
+ "round": "2026-12-30 03:00 KST (티스토리 3곳 12/30 회차)",
+ "handoff": "피클 → 메타 뮤즈 · 티스토리 3곳 업로드·발행 인계",
+ "base": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01",
+ "approval": {
+  "seq": 202001,
+  "text": "티스토리 3곳 12/30(hoppe00·hoppe000·hoppe0000) 글을 메타 뮤즈에게 업로드·발행 인계해 주세요.",
+  "approved_at_kst": "2026-12-30 04:24"
+ },
+ "hoppe00": {
+  "blog": "hoppe00.tistory.com",
+  "blog_name": "워라벨쫑이아빠",
+  "category": "생활상식",
+  "title": "고용보험 월 80만 원이면 가입…실업급여도 오른다",
+  "slug": "고용보험-월보수-80만원-가입기준-실업급여-2027",
+  "keyword": "고용보험",
+  "tags": [
+   "고용보험",
+   "고용보험가입기준",
+   "실업급여",
+   "구직급여상한액",
+   "2027고용보험"
+  ],
+  "gemini_review": {
+   "id": "m08dbf783dd60",
+   "score": "30/30",
+   "verdict": "통과"
+  },
+  "seo": {
+   "score": 100.0,
+   "grade": "A — 그대로 발행 가능"
+  },
+  "stop_slop": {
+   "high": 0,
+   "medium": 0,
+   "density": 0.0
+  },
+  "body_chars": {
+   "without_space": 2284,
+   "with_space": 2933
+  },
+  "paste": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe00/paste.html",
+  "article": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe00/article.html",
+  "images": [
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe00/thumb.jpg",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe00/body1.png",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe00/cta.png"
+  ]
+ },
+ "hoppe000": {
+  "blog": "hoppe000.tistory.com",
+  "blog_name": "경제인쫑이아빠",
+  "category": "경제상식",
+  "title": "배당소득 분리과세…5월 신고 때 14%로 줄인다",
+  "slug": "배당소득-분리과세-5월-신고-14-2027",
+  "keyword": "배당소득 분리과세",
+  "tags": [
+   "배당소득분리과세",
+   "고배당기업",
+   "배당소득세",
+   "금융소득종합과세",
+   "2027세법"
+  ],
+  "gemini_review": {
+   "id": "mc075eceb4fe4",
+   "score": "27/30",
+   "verdict": "통과"
+  },
+  "seo": {
+   "score": 100.0,
+   "grade": "A — 그대로 발행 가능"
+  },
+  "stop_slop": {
+   "high": 0,
+   "medium": 0,
+   "density": 0.0
+  },
+  "body_chars": {
+   "without_space": 2270,
+   "with_space": 2890
+  },
+  "paste": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe000/paste.html",
+  "article": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe000/article.html",
+  "images": [
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe000/thumb.jpg",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe000/body1.png",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe000/cta.png"
+  ]
+ },
+ "hoppe0000": {
+  "blog": "hoppe0000.tistory.com",
+  "blog_name": "건강정보쫑이아빠",
+  "category": "건강상식",
+  "title": "실손24 미청구 보험금 찾기…보험료 9.2% 인상",
+  "slug": "실손24-미청구-보험금-찾기-2027-실손보험료-9.2",
+  "keyword": "실손24",
+  "tags": [
+   "실손24",
+   "미청구실손보험금",
+   "실손보험료인상",
+   "5세대실손전환",
+   "2027실손보험"
+  ],
+  "gemini_review": {
+   "id": "m5525d28a7dd8",
+   "score": "29/30",
+   "verdict": "통과"
+  },
+  "seo": {
+   "score": 100.0,
+   "grade": "A — 그대로 발행 가능"
+  },
+  "stop_slop": {
+   "high": 0,
+   "medium": 0,
+   "density": 0.0
+  },
+  "body_chars": {
+   "without_space": 2227,
+   "with_space": 2839
+  },
+  "paste": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe0000/paste.html",
+  "article": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe0000/article.html",
+  "images": [
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe0000/thumb.jpg",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe0000/body1.png",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe0000/cta.png"
+  ]
+ },
+ "_files": {
+  "hoppe0000/article.html": {
+   "bytes": 19422,
+   "sha256": "7bab74a147041c43c485657fe9e069ff831929a8f3d27deafc202f1aa96cb973",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe0000/article.html"
+  },
+  "hoppe0000/body1.png": {
+   "bytes": 67761,
+   "sha256": "36eb4ae53a25fe8345dcdbce187175ca6a42d6ad5ff675bf1125d65c82a3279e",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe0000/body1.png"
+  },
+  "hoppe0000/cta.png": {
+   "bytes": 12451,
+   "sha256": "5c279cba4ffc37a2b31089790e12b9f9b6378d89f3f3b468a2b51af77b03683c",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe0000/cta.png"
+  },
+  "hoppe0000/paste.html": {
+   "bytes": 19374,
+   "sha256": "95c8d0b3ccd2e104cd19b373be262238240cb327701c51927b4b4d3925aca66a",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe0000/paste.html"
+  },
+  "hoppe0000/thumb.jpg": {
+   "bytes": 164125,
+   "sha256": "74d5a77777dd349607d3faf409abf4afe46b926ba6d3465e2c73f0f354075c68",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe0000/thumb.jpg"
+  },
+  "hoppe00/article.html": {
+   "bytes": 19901,
+   "sha256": "4e81543663b6af30409cc93ba8436f3add7ab44cf2db7410da16b924ff84d204",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe00/article.html"
+  },
+  "hoppe00/body1.png": {
+   "bytes": 77945,
+   "sha256": "ed7209f2d1f7a1d035dddbeb3f462efd8cfe029d354ca51f458c4042c778bb39",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe00/body1.png"
+  },
+  "hoppe00/cta.png": {
+   "bytes": 12005,
+   "sha256": "e39190d0a750ccad4d422a3d5f56c5289b627aa22f49270a96dcbc6e324b7cbd",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe00/cta.png"
+  },
+  "hoppe00/paste.html": {
+   "bytes": 19853,
+   "sha256": "1e5b8ab42056187e2c8d71bf18959d98046a15981fd849b70b955c2dd9c260a1",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe00/paste.html"
+  },
+  "hoppe00/thumb.jpg": {
+   "bytes": 187702,
+   "sha256": "03569177524ea620a1d49325c29c05e0c47bc3a102f6aaccd73650710fc07e54",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe00/thumb.jpg"
+  },
+  "hoppe000/article.html": {
+   "bytes": 19409,
+   "sha256": "1b7d90d6de2b39e5a9c3405c6cc0a7df10886640f2a1ca6812f70a3b09230202",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe000/article.html"
+  },
+  "hoppe000/body1.png": {
+   "bytes": 66513,
+   "sha256": "fe2797a67ae077634bf00deef7ee4846d63f0cd882893b75997490523ca20e2a",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe000/body1.png"
+  },
+  "hoppe000/cta.png": {
+   "bytes": 11149,
+   "sha256": "bba6df89d6400f08c73a5af59d14d9efeb5cdce58e0ee19e88a18f8ba47cea58",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe000/cta.png"
+  },
+  "hoppe000/paste.html": {
+   "bytes": 19361,
+   "sha256": "da1ae388d2ea5458d68e717d6342e463143eb58cc823f0d5808d27fbf38f974f",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe000/paste.html"
+  },
+  "hoppe000/thumb.jpg": {
+   "bytes": 177197,
+   "sha256": "9f3ded728a713e881635ac99e18bf4f24c53fa0dd781ca02732940b1b540ce57",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261230-tistory-01/hoppe000/thumb.jpg"
+  }
+ }
+}
