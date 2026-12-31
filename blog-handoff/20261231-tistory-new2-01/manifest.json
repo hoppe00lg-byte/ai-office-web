@@ -1,0 +1,128 @@
+{
+ "round": "2026-12-31 03:00 KST (티스토리 신규 2곳 12/31 회차)",
+ "handoff": "피클 → 메타 뮤즈 · 티스토리 신규 2곳 업로드·발행 인계",
+ "base": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01",
+ "approval": {
+  "seq": 205299,
+  "text": "티스토리 신규 2곳 12/31(blog808·autocarekr) 글을 메타 뮤즈에게 업로드·발행 인계",
+  "approved_at_kst": "2026-12-31"
+ },
+ "blog808": {
+  "blog": "blog808.tistory.com",
+  "blog_name": "스마트라이프쫑이아빠",
+  "category": "가전·구독",
+  "title": "티빙 요금 오르나…동결 끝, 2월 동시시청 축소",
+  "title_len": 26,
+  "slug": "티빙-요금-동결-종료-2월-동시시청-축소-2027",
+  "tags": [
+   "티빙요금",
+   "웨이브요금",
+   "유튜브프리미엄동결",
+   "OTT요금",
+   "티빙동시시청"
+  ],
+  "gemini_review": {
+   "id": "m8473589c2646",
+   "score": "27/30",
+   "verdict": "통과"
+  },
+  "seo": "100.0 A",
+  "stop_slop": "높음 0",
+  "body_chars": {
+   "without_space": 2582,
+   "with_space": 3248
+  },
+  "paste": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/blog808/paste.html",
+  "article": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/blog808/article.html",
+  "images": [
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/blog808/thumb.jpg",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/blog808/body1.png",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/blog808/cta.png"
+  ]
+ },
+ "autocarekr": {
+  "blog": "autocarekr.tistory.com",
+  "blog_name": "차량관리쫑이아빠",
+  "category": "자동차보험·세금",
+  "title": "업무용 승용차 감가상각…전기차 1,000만 원",
+  "title_len": 25,
+  "slug": "업무용-승용차-감가상각-1000만-700만-2027",
+  "tags": [
+   "업무용승용차",
+   "감가상각한도",
+   "법인세법개정",
+   "장기렌터카",
+   "2027업무용승용차"
+  ],
+  "gemini_review": {
+   "id": "m546b53e3c204",
+   "score": "30/30",
+   "verdict": "통과"
+  },
+  "seo": "100.0 A",
+  "stop_slop": "높음 0",
+  "body_chars": {
+   "without_space": 2517,
+   "with_space": 3205
+  },
+  "paste": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/autocarekr/paste.html",
+  "article": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/autocarekr/article.html",
+  "images": [
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/autocarekr/thumb.jpg",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/autocarekr/body1.png",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/autocarekr/cta.png"
+  ]
+ },
+ "_files": {
+  "autocarekr/article.html": {
+   "bytes": 20598,
+   "sha256": "e9a04897275f58cb1430be09eed5f933619f1436e53f1cbde9a94d1165141665",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/autocarekr/article.html"
+  },
+  "autocarekr/body1.png": {
+   "bytes": 51687,
+   "sha256": "e1a0d37a329e0e947f596f75a5c0b3c2908e284d16d91d9c173a8610b37eb8f3",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/autocarekr/body1.png"
+  },
+  "autocarekr/cta.png": {
+   "bytes": 10756,
+   "sha256": "8f81070cee91b3be1a28ee4c0d3e5a2b9a2cd93bf86ba666476ea59776b1d49d",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/autocarekr/cta.png"
+  },
+  "autocarekr/paste.html": {
+   "bytes": 20550,
+   "sha256": "a3cc2ed9f56153e82428477fc78628c974771f0578b4a63637de12ad90704a80",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/autocarekr/paste.html"
+  },
+  "autocarekr/thumb.jpg": {
+   "bytes": 222196,
+   "sha256": "d3b9b79913392f48d96546f030895cc15ff4037fc5ce367d6fac2d7db6e89c66",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/autocarekr/thumb.jpg"
+  },
+  "blog808/article.html": {
+   "bytes": 22416,
+   "sha256": "78ea3712b9a90d51fa035645ba7e88e0a48c08eb61db56f95e9b328606ed7190",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/blog808/article.html"
+  },
+  "blog808/body1.png": {
+   "bytes": 54314,
+   "sha256": "5ad64e30ad66d28bfcd2c0e3e31e3f7f3af9aa8177f0fdeaeec541fde2ad79a0",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/blog808/body1.png"
+  },
+  "blog808/cta.png": {
+   "bytes": 11478,
+   "sha256": "8b327a0708a17157a0a9797a69b34e1be80fd6c4ce37bb8393a7011c8d5a659d",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/blog808/cta.png"
+  },
+  "blog808/paste.html": {
+   "bytes": 22368,
+   "sha256": "be108fd24c51540c3446a3a870e8e7405e9b130ad4f7b356306bef9fce2f6ae1",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/blog808/paste.html"
+  },
+  "blog808/thumb.jpg": {
+   "bytes": 120846,
+   "sha256": "5ba15b2d5d14a8e977e1efa70c6229ae6c53dbb25f0770a70e425f04ede88934",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-new2-01/blog808/thumb.jpg"
+  }
+ }
+}

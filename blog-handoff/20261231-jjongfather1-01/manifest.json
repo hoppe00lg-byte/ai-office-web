@@ -1,0 +1,70 @@
+{
+ "round": "2026-12-31 (구글 블로그 #3 쫑이아빠 건강 12/31 회차)",
+ "handoff": "피클 → 메타 뮤즈 · 구글 블로그 #3 발행 인계",
+ "base": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-jjongfather1-01",
+ "approval": {
+  "seq": 205301,
+  "text": "구글 블로그 #3(jjongfather1) 12/31 글을 메타 뮤즈에게 발행 인계",
+  "approved_at_kst": "2026-12-31"
+ },
+ "blog": "jjongfather1.blogspot.com",
+ "blog_name": "쫑이아빠 건강",
+ "blog_id": "4943928125603258422",
+ "title": "50대 남자 54.0%가 비만, 위고비·마운자로 건보 급여…BMI 27과 35 중 누가 받나",
+ "title_len": 51,
+ "slug": "obesity-50s-men-glp1-coverage-bmi-27-35-2026",
+ "description": "질병관리청 조사에서 50대 남성 54.0%가 비만이었습니다. 정부가 위고비·마운자로 같은 비만치료제의 건강보험 급여를 검토 중입니다. 처방 기준 BMI 27과 30, 급여 검토 대상으로 거론되는 35, 첫 4주 약값과 국산 에페까지 3종을 숫자로 비교했습니다.",
+ "desc_len": 145,
+ "labels": [
+  "중년건강",
+  "건강",
+  "비만",
+  "비만치료제"
+ ],
+ "gemini_review": {
+  "id": "m4013568fe101",
+  "score": "27/30",
+  "verdict": "통과"
+ },
+ "body_chars": {
+  "without_space": 3043,
+  "with_space": 3785
+ },
+ "internal_links": [
+  "https://jjongfather1.blogspot.com/2026/12/prediabetes-fasting-glucose-normal-b-2026.html",
+  "https://jjongfather1.blogspot.com/2026/12/masld-fatty-liver-alt-35-2026.html"
+ ],
+ "tool_link": "https://insightbriefnews.com/insurance.html",
+ "community_links": [
+  "https://open.kakao.com/o/prc7jqYi",
+  "https://t.me/blockbrief_kr"
+ ],
+ "article": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-jjongfather1-01/article.html",
+ "images": [
+  "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-jjongfather1-01/thumb.jpg",
+  "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-jjongfather1-01/img1.jpg",
+  "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-jjongfather1-01/img2.jpg"
+ ],
+ "_files": {
+  "article.html": {
+   "bytes": 36715,
+   "sha256": "53f43b8ff31a65472a6fdedf6158ff6047ef1f7948525e1ff748ec57e560ca34",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-jjongfather1-01/article.html"
+  },
+  "img1.jpg": {
+   "bytes": 187352,
+   "sha256": "6a408fd6be67336d37d1d725521ef8c30651da665a6fbc9f2c9feda857e3bd11",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-jjongfather1-01/img1.jpg"
+  },
+  "img2.jpg": {
+   "bytes": 123008,
+   "sha256": "a1182e4a5ad4b31a5e2aa7a9f38bff7011abf23144d876f43795b466e571b250",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-jjongfather1-01/img2.jpg"
+  },
+  "thumb.jpg": {
+   "bytes": 198713,
+   "sha256": "291807c40436515c4e08b1ebc720caf8f1848126187ce082d2db76f75527be24",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-jjongfather1-01/thumb.jpg"
+  }
+ }
+}

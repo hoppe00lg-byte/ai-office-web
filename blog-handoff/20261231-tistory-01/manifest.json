@@ -1,0 +1,187 @@
+{
+ "round": "2026-12-31 03:00 KST (티스토리 3곳 12/31 회차)",
+ "handoff": "피클 → 메타 뮤즈 · 티스토리 3곳 업로드·발행 인계",
+ "base": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01",
+ "approval": {
+  "seq": 205296,
+  "text": "티스토리 3곳 12/31(hoppe00·hoppe000·hoppe0000) 글을 메타 뮤즈에게 업로드·발행 인계",
+  "approved_at_kst": "2026-12-31"
+ },
+ "hoppe00": {
+  "blog": "hoppe00.tistory.com",
+  "blog_name": "워라벨쫑이아빠",
+  "category": "생활상식",
+  "title": "월세 세액공제 1,400만 원…최대 238만 원",
+  "title_len": 26,
+  "slug": "월세-세액공제-1400만원-청년-17-2027",
+  "tags": [
+   "월세세액공제",
+   "월세세액공제한도",
+   "청년월세세액공제",
+   "연말정산월세",
+   "2027월세세액공제"
+  ],
+  "gemini_review": {
+   "id": "m12fb53fbf7e3",
+   "score": "28/30",
+   "verdict": "통과"
+  },
+  "seo": "100.0 A",
+  "stop_slop": "높음 0",
+  "body_chars": {
+   "without_space": 2202,
+   "with_space": 2846
+  },
+  "paste": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe00/paste.html",
+  "article": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe00/article.html",
+  "images": [
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe00/thumb.jpg",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe00/body1.png",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe00/cta.png"
+  ]
+ },
+ "hoppe000": {
+  "blog": "hoppe000.tistory.com",
+  "blog_name": "경제인쫑이아빠",
+  "category": "경제상식",
+  "title": "식대 비과세 25만원…2027년부터 세금 9만 원",
+  "title_len": 27,
+  "slug": "식대-비과세-25만원-소득세-과세표준-조정-2027",
+  "tags": [
+   "식대비과세",
+   "식대비과세25만원",
+   "소득세과세표준",
+   "과표구간상향",
+   "2027세법개정"
+  ],
+  "gemini_review": {
+   "id": "m0d1edfb3e247",
+   "score": "29/30",
+   "verdict": "통과"
+  },
+  "seo": "100.0 A",
+  "stop_slop": "높음 0",
+  "body_chars": {
+   "without_space": 2275,
+   "with_space": 2942
+  },
+  "note": "국회 통과 전 발표안 명시",
+  "paste": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe000/paste.html",
+  "article": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe000/article.html",
+  "images": [
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe000/thumb.jpg",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe000/body1.png",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe000/cta.png"
+  ]
+ },
+ "hoppe0000": {
+  "blog": "hoppe0000.tistory.com",
+  "blog_name": "건강정보쫑이아빠",
+  "category": "건강상식",
+  "title": "충치 레진 13세까지…10만 원이 2만 2천 원",
+  "title_len": 26,
+  "slug": "충치-레진-13세-건강보험-급여-2027",
+  "tags": [
+   "충치레진",
+   "광중합형복합레진",
+   "레진건강보험",
+   "무치악임플란트",
+   "2027치과급여"
+  ],
+  "gemini_review": {
+   "id": "m4cc55e07539d",
+   "score": "29/30",
+   "verdict": "통과"
+  },
+  "seo": "100.0 A",
+  "stop_slop": "높음 0",
+  "body_chars": {
+   "without_space": 2289,
+   "with_space": 2940
+  },
+  "paste": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe0000/paste.html",
+  "article": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe0000/article.html",
+  "images": [
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe0000/thumb.jpg",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe0000/body1.png",
+   "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe0000/cta.png"
+  ]
+ },
+ "_files": {
+  "hoppe0000/article.html": {
+   "bytes": 19693,
+   "sha256": "17d437a263260be82a21bf8f447524594f8a858054d52276395dd2de67e873f8",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe0000/article.html"
+  },
+  "hoppe0000/body1.png": {
+   "bytes": 61782,
+   "sha256": "2423d77d3d15fa7a0b48d2c373e3b77ca393c11cb57585f64f744158e8d60747",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe0000/body1.png"
+  },
+  "hoppe0000/cta.png": {
+   "bytes": 10878,
+   "sha256": "5de327531c4a47d478ef627489564cb732caf16b744f4fbca57bc4e4bbfa89b8",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe0000/cta.png"
+  },
+  "hoppe0000/paste.html": {
+   "bytes": 19645,
+   "sha256": "0c12c3dd4a94318c592235f3a59b6fd6792ecaf6978fc174547dccf9f8616cf0",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe0000/paste.html"
+  },
+  "hoppe0000/thumb.jpg": {
+   "bytes": 164978,
+   "sha256": "a1e062672e7f4d90aa81cd2b39a468bd8924c829996e73702b79cec9607edbd0",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe0000/thumb.jpg"
+  },
+  "hoppe00/article.html": {
+   "bytes": 19363,
+   "sha256": "b156c86e2449f1c997dcc72606d4d41910a200bb5fc99ac46e7dd4bbe0f21be7",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe00/article.html"
+  },
+  "hoppe00/body1.png": {
+   "bytes": 77028,
+   "sha256": "aaf06bca05ebddabd5f16f1a6c706eb43b4c316c31fd114178990c01f5a7b042",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe00/body1.png"
+  },
+  "hoppe00/cta.png": {
+   "bytes": 12460,
+   "sha256": "ab0f8e356b1d43e10af9b66299ac33b0fb0ad75049e32685354c4e8b584382a1",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe00/cta.png"
+  },
+  "hoppe00/paste.html": {
+   "bytes": 19315,
+   "sha256": "dd2df2d00174a7ce3c99317fa6db646c24bb38753d935cdc0ae50c073c6dc5d7",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe00/paste.html"
+  },
+  "hoppe00/thumb.jpg": {
+   "bytes": 216467,
+   "sha256": "32270509e7af729f9df318942f820a7d3967b1cda2bbcca2a38479b7212c5bd0",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe00/thumb.jpg"
+  },
+  "hoppe000/article.html": {
+   "bytes": 19995,
+   "sha256": "f90f27af99649c5b9fbafa0cb3d62fecdbe5243fdcf0361dbcd55e3e71a28607",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe000/article.html"
+  },
+  "hoppe000/body1.png": {
+   "bytes": 74695,
+   "sha256": "ce2cba5fda689bb1538ddb2da49e258625cc115d5bf46144c21f1f3d839422ef",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe000/body1.png"
+  },
+  "hoppe000/cta.png": {
+   "bytes": 12692,
+   "sha256": "4d8f95ef63eaa1cdd38334115822e878d4a31429e1cce756c1e5d11724eb0a71",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe000/cta.png"
+  },
+  "hoppe000/paste.html": {
+   "bytes": 19947,
+   "sha256": "69d6278a8be394fdd333f10af809a3fc3cec7cf4c4a404383c4187e21e1b26f1",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe000/paste.html"
+  },
+  "hoppe000/thumb.jpg": {
+   "bytes": 159841,
+   "sha256": "0b40bcb20a594884d2326d3224c4976da594b486f304fa9be2ead32d116cab8e",
+   "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-tistory-01/hoppe000/thumb.jpg"
+  }
+ }
+}
