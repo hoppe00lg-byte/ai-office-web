@@ -1,0 +1,51 @@
+비트코인 1월 효과, 11년 중 5번만 올랐다에 쓴 공식 출처 링크입니다.
+
+1. 코인베이스 거래소 BTC-USD 일봉 캔들 API — 2015년 7월 20일~2026년 12월 31일 4,183일(UTC)을 내려받아 월말 종가로 1월 수익률을 직접 계산
+https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=2026-12-28T00:00:00Z&end=2026-12-30T00:00:00Z
+
+2. 코인베이스 거래소 API 문서 — 캔들(일봉) 조회 방법
+https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles
+
+3. 업비트 KRW-BTC 시세 — 2026년 12월 31일 15시 31분 68,681,000원, 52주 최고 143,050,000원(1월 14일)·최저 56,950,000원(12월 5일)
+https://upbit.com/exchange?code=CRIX.UPBIT.KRW-BTC
+
+4. 업비트 시세 API — 같은 시각 전일 종가 67,248,000원, 24시간 고가 69,377,000원
+https://api.upbit.com/v1/ticker?markets=KRW-BTC
+
+5. 코인게코 시세 API — 2026년 12월 31일 15시 28분 비트코인 51,136달러, 24시간 +4.98%, 7일 +7.18%
+https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,krw
+
+6. 야후 파이낸스 비트코인(BTC-USD) — 월별 종가(2017년 1월 +0.7% 등 집계 비교)
+https://finance.yahoo.com/quote/BTC-USD/
+
+7. 야후 파이낸스 원/달러 환율 — 2026년 12월 31일 1,328.24원
+https://finance.yahoo.com/quote/KRW=X/
+
+8. 얼터너티브미 공포·탐욕 지수 — 12월 27일 16 · 28일 13 · 29일 12 · 30일 10 · 31일 19(극단적 공포)
+https://alternative.me/crypto/fear-and-greed-index/
+
+9. 얼터너티브미 공포·탐욕 지수 API
+https://api.alternative.me/fng/
+
+10. 미국 연준 12월 FOMC 의사록(2026년 12월 30일 공개) — "거의 모든 참석자(almost all) 기본 전망대로 추가 인상이 적절", "일부 참석자(a couple) 25bp보다 큰 인상 가능", 10월 PCE 3.8%·근원 3.3%
+https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm
+
+11. 미국 연준 12월 9일 FOMC 성명서 — 기준금리 4.00~4.25%로 0.25%포인트 인상
+https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
+
+12. 미국 연준 FOMC 회의 일정 — 2027년 1월 26~27일
+https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+
+13. 코인텔레그래프 한국판(2026년 12월 31일) — 장중 최고 51,629달러, 24시간 BTC 청산 4억 2,480만 달러 중 숏 82.4%(약 3억 5,000만 달러), 양자내성 업그레이드 웨이스톤 절충안
+https://cointelegraph-kr.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated
+
+14. 시암블록체인(2026년 12월 31일) — CME 페드워치, 2027년 1월 26~27일 회의 0.25%포인트 인상 확률 85%
+https://siamblockchain.com/en/2026/12/31/fed-minutes-rate-hikes-bitcoin/
+
+15. 펨렉스 「1월 효과란? 주식 소형주 계절성, 진짜일까」(2026년 12월 19일) — 미국 시가총액 최하위 10% 소형주 1927~2026년 1월 평균 +7.13%·나머지 달 +0.85%, 2010~2026년 1월 17번 중 8번(47.1%)
+https://phemex.com/ko/blogs/what-is-the-january-effect
+
+16. 코인마켓캡 비트코인 계절성 — 월별 수익률(집계처별 차이 확인용)
+https://coinmarketcap.com/ko/charts/seasonality/
+
+※ 2026년 12월 31일 15시 30분(한국시간) 기준 시세입니다. 1월 수익률은 코인베이스 BTC-USD 일봉(UTC 종가)으로 2016~2026년 11번을 직접 계산했습니다. 2015년 1월은 코인베이스 BTC-USD 거래가 2015년 7월에 시작돼 빠졌고, 2017년 1월처럼 0% 부근인 해는 집계처에 따라 부호가 갈립니다. 투자 권유가 아닙니다.

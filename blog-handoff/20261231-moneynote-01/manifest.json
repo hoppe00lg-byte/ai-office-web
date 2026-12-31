@@ -1,0 +1,120 @@
+{
+  "date_kst": "2026-12-31",
+  "platform": "naver_blog",
+  "blog": "인사이트 머니노트",
+  "blog_id": "hoppe00",
+  "blog_url": "https://blog.naver.com/hoppe00",
+  "title": "비트코인 1월 효과, 11년 중 5번 상승",
+  "title_chars_with_spaces": 23,
+  "category": "코인시황",
+  "category_no": 18,
+  "topic": "주제 선택 안 함",
+  "visibility": "전체공개",
+  "comments": "허용",
+  "sympathy": "허용",
+  "search": "허용",
+  "external_share": "꺼짐",
+  "tags": [
+    "비트코인1월효과",
+    "1월효과뜻",
+    "비트코인계절성",
+    "비트코인월별수익률",
+    "비트코인전망",
+    "비트코인2027",
+    "2027비트코인",
+    "1월FOMC",
+    "FOMC일정",
+    "비트코인김프",
+    "공포탐욕지수",
+    "비트코인시황",
+    "업비트김프",
+    "코인시황",
+    "인사이트머니노트"
+  ],
+  "tags_count": 15,
+  "images": [
+    {
+      "order": 1,
+      "file": "thumb.jpg",
+      "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/thumb.jpg",
+      "caption": "▲ 12월 31일 오후 3시 업비트 비트코인 6,868만 원. 2016년부터 1월 11번 중 오른 해는 5번입니다.",
+      "position": "대표(첫 이미지) · 제목 바로 아래"
+    },
+    {
+      "order": 2,
+      "file": "img2.jpg",
+      "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/img2.jpg",
+      "caption": "▲ 2016~2026년 1월 비트코인 수익률. 오른 해 5번, 내린 해 6번입니다.",
+      "position": "'비트코인 1월은 몇 번 올랐나요?' 절 끝, 연도별 표 아래"
+    },
+    {
+      "order": 3,
+      "file": "img3.jpg",
+      "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/img3.jpg",
+      "caption": "▲ 2016~2025년 달별 평균 수익률. 1월(+2.85%)은 12개월 중 8위이고, 10월·2월이 1·2위입니다.",
+      "position": "'1월은 다른 달보다 잘 오르나요?' 절 끝, 달별 표 아래"
+    },
+    {
+      "order": 4,
+      "file": "img4.jpg",
+      "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/img4.jpg",
+      "caption": "▲ 2027년 1월 비트코인 일정. FOMC 결과는 1월 28일 새벽 4시(한국시간)에 나옵니다.",
+      "position": "'2027년 1월에 비트코인은 뭘 봐야 하나요?' 절 끝, 일정표 아래"
+    },
+    {
+      "order": 5,
+      "file": "img5.jpg",
+      "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/img5.jpg",
+      "caption": "▲ 12월 31일 오후 3시 기준 업비트·글로벌 가격·환율로 직접 계산한 김프와 수익률.",
+      "position": "'지금 숫자로 직접 계산해 보면요?' 절 끝"
+    },
+    {
+      "order": 6,
+      "file": "img6.jpg",
+      "url": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/img6.jpg",
+      "caption": "▲ 2027년 1월 체크리스트. 기간·거래소 확인, FOMC 날짜, 기준 종가 적기.",
+      "position": "'2027년 1월 체크리스트' 절 끝"
+    }
+  ],
+  "internal_links": [
+    {
+      "text": "실시간 시황·무료 툴·오픈채팅 채널 안내 (공지)",
+      "url": "https://blog.naver.com/hoppe00/224489456341"
+    }
+  ],
+  "external_links_in_body": 0,
+  "body_chars_no_space_body_only": 2793,
+  "bird_review": {
+    "verdict": "통과",
+    "item_id": "m8a88e7c2cd06",
+    "reviewer": "bird",
+    "rounds": 2,
+    "round1_item_id": "me2e1fcfebfdb",
+    "round1_verdict": "수정 필요",
+    "note": "1차 수정 지적(제목 '5번만' 과장, 유사 키워드·태그, 용어 뜻풀이, 3줄 요약) 반영 후 2차 통과. 본문 출처 URL·파트너스 ID 제안은 채널 원칙(본문 외부 링크 0개·제휴 없음)으로 미채택."
+  },
+  "approval": {
+    "seq": 205926,
+    "text": "네이버 블로그 12/31 글을 메타 뮤즈에게 발행 인계",
+    "approved_at_kst": "2026-12-31"
+  },
+  "first_comment_file": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/first-comment.txt",
+  "first_comment_chars": 2494,
+  "first_comment_urls": 16,
+  "files": {
+    "article.html": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/article.html",
+    "post.txt": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/post.txt",
+    "body.txt": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/body.txt",
+    "paste-ready.txt": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/paste-ready.txt",
+    "tags.txt": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/tags.txt",
+    "first-comment.txt": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/first-comment.txt",
+    "review-notes.md": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/review-notes.md",
+    "thumb.jpg": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/thumb.jpg",
+    "img2.jpg": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/img2.jpg",
+    "img3.jpg": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/img3.jpg",
+    "img4.jpg": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/img4.jpg",
+    "img5.jpg": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/img5.jpg",
+    "img6.jpg": "https://insightbriefnews.com/ai-office-web/blog-handoff/20261231-moneynote-01/img6.jpg"
+  },
+  "personal_info_hits": 0
+}
