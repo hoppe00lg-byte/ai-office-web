@@ -1,0 +1,28 @@
+{
+ "round": "2027-01-01 03:00 CET (티스토리 5곳)",
+ "base": "https://insightbriefnews.com/ai-office-web/blog-handoff/20270101-tistory-new2-01",
+ "items": {
+  "blog808": {
+   "title": "모두의 AI 무료…전화·카톡으로 쓰는 챗봇 3종",
+   "slug": "모두의-AI-무료-전화-카톡-챗봇-3종",
+   "paste": "https://insightbriefnews.com/ai-office-web/blog-handoff/20270101-tistory-new2-01/blog808/paste.html",
+   "images": [
+    "https://insightbriefnews.com/ai-office-web/blog-handoff/20270101-tistory-new2-01/blog808/thumb.jpg",
+    "https://insightbriefnews.com/ai-office-web/blog-handoff/20270101-tistory-new2-01/blog808/body1.png",
+    "https://insightbriefnews.com/ai-office-web/blog-handoff/20270101-tistory-new2-01/blog808/cta.png"
+   ],
+   "paste_chars": 13910
+  },
+  "autocarekr": {
+   "title": "교통사고 8주룰…승인 17.5%, 7주 안에 신청",
+   "slug": "교통사고-8주룰-승인-17-5-7주-안에-신청",
+   "paste": "https://insightbriefnews.com/ai-office-web/blog-handoff/20270101-tistory-new2-01/autocarekr/paste.html",
+   "images": [
+    "https://insightbriefnews.com/ai-office-web/blog-handoff/20270101-tistory-new2-01/autocarekr/thumb.jpg",
+    "https://insightbriefnews.com/ai-office-web/blog-handoff/20270101-tistory-new2-01/autocarekr/body1.png",
+    "https://insightbriefnews.com/ai-office-web/blog-handoff/20270101-tistory-new2-01/autocarekr/cta.png"
+   ],
+   "paste_chars": 13576
+  }
+ }
+}
