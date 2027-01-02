@@ -1,0 +1,28 @@
+{
+ "round": "2027-01-02 03:00 CET (티스토리 신규 2곳)",
+ "base": "https://insightbriefnews.com/ai-office-web/blog-handoff/20270102-tistory-new2-01",
+ "items": {
+  "blog808": {
+   "title": "CES 2027…삼성·LG 휴머노이드 6일 공개",
+   "slug": "CES-2027-삼성-LG-휴머노이드-6일-공개",
+   "paste": "https://insightbriefnews.com/ai-office-web/blog-handoff/20270102-tistory-new2-01/blog808/paste.html",
+   "images": [
+    "https://insightbriefnews.com/ai-office-web/blog-handoff/20270102-tistory-new2-01/blog808/thumb.jpg",
+    "https://insightbriefnews.com/ai-office-web/blog-handoff/20270102-tistory-new2-01/blog808/body1.png",
+    "https://insightbriefnews.com/ai-office-web/blog-handoff/20270102-tistory-new2-01/blog808/cta.png"
+   ],
+   "paste_chars": 13817
+  },
+  "autocarekr": {
+   "title": "운전자보험 제휴형 변호사…3심까지 추가 비용 0원",
+   "slug": "운전자보험-제휴형-변호사-3심까지-추가-비용-0원",
+   "paste": "https://insightbriefnews.com/ai-office-web/blog-handoff/20270102-tistory-new2-01/autocarekr/paste.html",
+   "images": [
+    "https://insightbriefnews.com/ai-office-web/blog-handoff/20270102-tistory-new2-01/autocarekr/thumb.jpg",
+    "https://insightbriefnews.com/ai-office-web/blog-handoff/20270102-tistory-new2-01/autocarekr/body1.png",
+    "https://insightbriefnews.com/ai-office-web/blog-handoff/20270102-tistory-new2-01/autocarekr/cta.png"
+   ],
+   "paste_chars": 13436
+  }
+ }
+}
